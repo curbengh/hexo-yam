@@ -1,11 +1,12 @@
 /* eslint-env jest */
 'use strict'
 
-const Hexo = require('hexo')
+import Hexo from 'hexo'
+import { minifyXml } from '../lib/filter'
 
 describe('xml', () => {
   const hexo = new Hexo(__dirname)
-  const x = require('../lib/filter').minifyXml.bind(hexo)
+  const x = minifyXml.bind(hexo)
   const path = 'foo.xml'
   const input = '<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n  <!-- foo bar -->\n  <title>foo</title>\n</feed>'
   const expected = '<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>foo</title></feed>'

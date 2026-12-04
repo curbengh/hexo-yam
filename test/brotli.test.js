@@ -1,15 +1,16 @@
 /* eslint-env jest */
 'use strict'
 
-const Hexo = require('hexo')
-const zlib = require('node:zlib')
-const { promisify } = require('node:util')
-const brotli = promisify(zlib.brotliCompress)
-const unbrotli = promisify(zlib.brotliDecompress)
+import Hexo from 'hexo'
+import { brotliCompress, brotliDecompress, constants } from 'node:zlib'
+import { promisify } from 'node:util'
+import { brotliFn } from '../lib/filter'
+const brotli = promisify(brotliCompress)
+const unbrotli = promisify(brotliDecompress)
 
 describe('brotli', () => {
   const hexo = new Hexo(__dirname)
-  const b = require('../lib/filter').brotliFn.bind(hexo)
+  const b = brotliFn.bind(hexo)
   const path = 'foo.txt'
   const input = 'Lorem ipsum dolor sit amet consectetur adipiscing elit fusce'
 
@@ -76,7 +77,7 @@ describe('brotli', () => {
     output.on('data', (chunk) => (buf.push(chunk)))
     output.on('end', async () => {
       const result = Buffer.concat(buf)
-      const expected = await brotli(input, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: level } })
+      const expected = await brotli(input, { params: { [constants.BROTLI_PARAM_QUALITY]: level } })
 
       expect(result.equals(expected)).toBe(true)
     })
@@ -100,7 +101,7 @@ describe('brotli', () => {
     output.on('data', (chunk) => (buf.push(chunk)))
     output.on('end', async () => {
       const result = Buffer.concat(buf)
-      const expected = await brotli(input, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: zlib.constants.BROTLI_MAX_QUALITY } })
+      const expected = await brotli(input, { params: { [constants.BROTLI_PARAM_QUALITY]: constants.BROTLI_MAX_QUALITY } })
 
       expect(result.equals(expected)).toBe(true)
     })

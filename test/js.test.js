@@ -1,12 +1,13 @@
 /* eslint-env jest */
 'use strict'
 
-const Hexo = require('hexo')
-const { minify: terserMinify } = require('terser')
+import Hexo from 'hexo'
+import { minify as terserMinify } from 'terser'
+import { minifyJs } from '../lib/filter'
 
 describe('js', () => {
   const hexo = new Hexo(__dirname)
-  const j = require('../lib/filter').minifyJs.bind(hexo)
+  const j = minifyJs.bind(hexo)
   const input = 'var o = { "foo": 1, bar: 3 };'
   const path = 'foo.js'
   let expected = ''

@@ -1,15 +1,16 @@
 /* eslint-env jest */
 'use strict'
 
-const Hexo = require('hexo')
-const zlib = require('zlib')
-const { promisify } = require('util')
-const zstd = promisify(zlib.zstdCompress)
-const unzstd = promisify(zlib.zstdDecompress)
+import Hexo from 'hexo'
+import { zstdCompress, zstdDecompress, constants as zlibConstants } from 'zlib'
+import { promisify } from 'util'
+import { zstdFn } from '../lib/filter'
+const zstd = promisify(zstdCompress)
+const unzstd = promisify(zstdDecompress)
 
 describe('zstd', () => {
   const hexo = new Hexo(__dirname)
-  const z = require('../lib/filter').zstdFn.bind(hexo)
+  const z = zstdFn.bind(hexo)
   const path = 'foo.txt'
   const input = 'Lorem ipsum dolor sit amet consectetur adipiscing elit fusce'
 
@@ -76,7 +77,7 @@ describe('zstd', () => {
     output.on('data', (chunk) => (buf.push(chunk)))
     output.on('end', async () => {
       const result = Buffer.concat(buf)
-      const expected = await zstd(input, { params: { [zlib.constants.ZSTD_c_compressionLevel]: level } })
+      const expected = await zstd(input, { params: { [zlibConstants.ZSTD_c_compressionLevel]: level } })
 
       expect(result.equals(expected)).toBe(true)
     })
@@ -100,7 +101,7 @@ describe('zstd', () => {
     output.on('data', (chunk) => (buf.push(chunk)))
     output.on('end', async () => {
       const result = Buffer.concat(buf)
-      const expected = await zstd(input, { params: { [zlib.constants.ZSTD_c_compressionLevel]: zlib.constants.ZSTD_CLEVEL_DEFAULT } })
+      const expected = await zstd(input, { params: { [zlibConstants.ZSTD_c_compressionLevel]: zlibConstants.ZSTD_CLEVEL_DEFAULT } })
 
       expect(result.equals(expected)).toBe(true)
     })

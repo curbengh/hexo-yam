@@ -1,15 +1,16 @@
 /* eslint-env jest */
 'use strict'
 
-const Hexo = require('hexo')
-const zlib = require('node:zlib')
-const { promisify } = require('node:util')
-const gzip = promisify(zlib.gzip)
-const unzip = promisify(zlib.unzip)
+import Hexo from 'hexo'
+import { gzip as _gzip, unzip as _unzip, constants as zlibConstants } from 'node:zlib'
+import { promisify } from 'node:util'
+import { gzipFn } from '../lib/filter'
+const gzip = promisify(_gzip)
+const unzip = promisify(_unzip)
 
 describe('gzip', () => {
   const hexo = new Hexo(__dirname)
-  const g = require('../lib/filter').gzipFn.bind(hexo)
+  const g = gzipFn.bind(hexo)
   const path = 'foo.txt'
   const input = 'Lorem ipsum dolor sit amet consectetur adipiscing elit fusce'
 
@@ -38,7 +39,7 @@ describe('gzip', () => {
     output.on('data', (chunk) => (buf.push(chunk)))
     output.on('end', async () => {
       const result = Buffer.concat(buf)
-      const expected = await gzip(input, { level: zlib.constants.Z_BEST_COMPRESSION })
+      const expected = await gzip(input, { level: zlibConstants.Z_BEST_COMPRESSION })
       const resultUnzip = await unzip(result)
       const expectedUnzip = await unzip(expected)
 

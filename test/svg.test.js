@@ -1,12 +1,13 @@
 /* eslint-env jest */
 'use strict'
 
-const Hexo = require('hexo')
-const { optimize: svgOptimize } = require('svgo')
+import Hexo from 'hexo'
+import { optimize as svgOptimize } from 'svgo'
+import { minifySvg } from '../lib/filter'
 
 describe('svg', () => {
   const hexo = new Hexo(__dirname)
-  const s = require('../lib/filter').minifySvg.bind(hexo)
+  const s = minifySvg.bind(hexo)
   const input = '<svg><rect x="1" y="2" width="3" height="4" id="a"/></svg>'
   const path = 'foo.svg'
   // svgo's plugins option

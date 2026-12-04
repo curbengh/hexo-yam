@@ -1,6 +1,8 @@
 /* global hexo */
 'use strict'
 
+import { minifyHtml, minifyCss, minifyJs, minifySvg, gzipFn, brotliFn, zstdFn, minifyXml, minifyJson } from './lib/filter'
+
 hexo.config.minify = Object.assign({
   enable: true,
   previewServer: true
@@ -95,14 +97,13 @@ hexo.config.minify.json = Object.assign({
 }, hexo.config.minify.json)
 
 if (hexo.config.minify.enable === true && !(hexo.config.minify.previewServer === true && ['s', 'server'].includes(hexo.env.cmd))) {
-  const filter = require('./lib/filter')
-  hexo.extend.filter.register('after_render:html', filter.minifyHtml, hexo.config.minify.html.priority)
-  hexo.extend.filter.register('after_render:css', filter.minifyCss, hexo.config.minify.css.priority)
-  hexo.extend.filter.register('after_render:js', filter.minifyJs, hexo.config.minify.js.priority)
-  hexo.extend.filter.register('after_generate', filter.minifySvg, hexo.config.minify.svg.priority)
-  hexo.extend.filter.register('after_generate', filter.gzipFn, hexo.config.minify.gzip.priority)
-  hexo.extend.filter.register('after_generate', filter.brotliFn, hexo.config.minify.brotli.priority)
-  hexo.extend.filter.register('after_generate', filter.zstdFn, hexo.config.minify.zstd.priority)
-  hexo.extend.filter.register('after_generate', filter.minifyXml, hexo.config.minify.xml.priority)
-  hexo.extend.filter.register('after_generate', filter.minifyJson, hexo.config.minify.json.priority)
+  hexo.extend.filter.register('after_render:html', minifyHtml, hexo.config.minify.html.priority)
+  hexo.extend.filter.register('after_render:css', minifyCss, hexo.config.minify.css.priority)
+  hexo.extend.filter.register('after_render:js', minifyJs, hexo.config.minify.js.priority)
+  hexo.extend.filter.register('after_generate', minifySvg, hexo.config.minify.svg.priority)
+  hexo.extend.filter.register('after_generate', gzipFn, hexo.config.minify.gzip.priority)
+  hexo.extend.filter.register('after_generate', brotliFn, hexo.config.minify.brotli.priority)
+  hexo.extend.filter.register('after_generate', zstdFn, hexo.config.minify.zstd.priority)
+  hexo.extend.filter.register('after_generate', minifyXml, hexo.config.minify.xml.priority)
+  hexo.extend.filter.register('after_generate', minifyJson, hexo.config.minify.json.priority)
 }

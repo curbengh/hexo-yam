@@ -1,11 +1,12 @@
 /* eslint-env jest */
 'use strict'
 
-const Hexo = require('hexo')
+import Hexo from 'hexo'
+import { minifyJson } from '../lib/filter'
 
 describe('xml', () => {
   const hexo = new Hexo(__dirname)
-  const jsonFn = require('../lib/filter').minifyJson.bind(hexo)
+  const jsonFn = minifyJson.bind(hexo)
   const path = 'foo.json'
   const input = '{\n\t"vitae": "hendrerit",\n\t"tristique": [\n\t\t"primis",\n\t\t"quam"\n\t]\n}'
   const expected = '{"vitae":"hendrerit","tristique":["primis","quam"]}'

@@ -1,12 +1,13 @@
 /* eslint-env jest */
 'use strict'
 
-const Hexo = require('hexo')
-const CleanCSS = require('clean-css')
+import Hexo from 'hexo'
+import CleanCSS from 'clean-css'
+import { minifyCss } from '../lib/filter'
 
 describe('css', () => {
   const hexo = new Hexo(__dirname)
-  const c = require('../lib/filter').minifyCss.bind(hexo)
+  const c = minifyCss.bind(hexo)
   const input = 'foo { bar: baz; } foo { aaa: bbb; }'
   const path = 'foo.css'
 

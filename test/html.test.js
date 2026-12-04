@@ -1,12 +1,13 @@
 /* eslint-env jest */
 'use strict'
 
-const Hexo = require('hexo')
-const { minify: htmlMinify } = require('html-minifier-terser')
+import Hexo from 'hexo'
+import { minify as htmlMinify } from 'html-minifier-terser'
+import { minifyHtml } from '../lib/filter'
 
 describe('html', () => {
   const hexo = new Hexo(__dirname)
-  const h = require('../lib/filter').minifyHtml.bind(hexo)
+  const h = minifyHtml.bind(hexo)
   const input = '<p id="">foo</p>'
   const path = 'index.html'
   const defaultCfg = {
